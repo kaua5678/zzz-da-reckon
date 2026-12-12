@@ -678,7 +678,7 @@ import {
   type PlottedPoint,
 } from '@/composables/manualBoardChart'
 import { VERSION_NODES, nodeIndexOf, releaseNodeOf } from '@/data/versionTimeline'
-import { useManualBoardStore } from '@/stores/manualBoard'
+import { useManualBoardStore, type ManualBoardStore } from '@/stores/manualBoard'
 import { useCatalogStore } from '@/stores/catalog'
 import { useConfigStore } from '@/stores/config'
 import { fmt } from '@/utils/format'
@@ -737,7 +737,7 @@ import { runWorkbenchTwoFactorSplit, type TwoFactorDamageSplit } from '@/composa
 import type { EvaluateWorkbenchPointInput, EvaluateWorkbenchPointResult } from '@/composables/pointRecompute'
 import { adaptVersionScenarioLines } from '@/composables/versionScenarioLines'
 
-const store = useManualBoardStore()
+const store: ManualBoardStore = useManualBoardStore()
 const catalogStore = useCatalogStore()
 const configStore = useConfigStore()
 const uiStore = useUiStore()

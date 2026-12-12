@@ -577,3 +577,9 @@ declare module '@/types/resource/config' {
 declare module '@/types/resource/agentResources' {
   interface CharacterResourceResult { seciliaCycle?: SeciliaCycleResult }
 }
+
+declare module '@/mechanics/types' {
+  interface ModuleFeedback {
+    seciliaExtraExHitCount?: number
+  }
+}

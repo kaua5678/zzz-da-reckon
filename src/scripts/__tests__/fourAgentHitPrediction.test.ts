@@ -40,6 +40,7 @@ function hasFullAdapterResult(value: ReplayAdapterResult): value is ReplayAdapte
 }
 
 const adapterApi: ReplayAdapterApi = {
+  bindRunReplayEnemyPreset: replayAdapter.bindRunReplayEnemyPreset,
   // 外国adapter能力未落地时整组skip；存在时用unknown收窄，不补any或伪造声明。
   adaptRunReplay: (...args) => {
     const result = adaptRunReplay(...args)

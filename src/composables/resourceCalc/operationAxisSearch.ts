@@ -1,14 +1,12 @@
 import { computed, isRef, type ComputedRef } from 'vue'
 import type { EvalConfig } from '@/stores/config'
 import { teamMechanicSlots } from '@/mechanics/registry'
+import type { OperationAxisSearch } from '@/mechanics/types'
 
 type SettingOverrides = Readonly<Record<string, number>>
 type DamageReadable = { teamTotalDamage: { value: number } }
 
-interface AxisSearchSpec {
-  settingKey: string
-  autoValue: number
-  candidates: readonly number[]
+interface AxisSearchSpec extends OperationAxisSearch {
   defaultValue: number
 }
 

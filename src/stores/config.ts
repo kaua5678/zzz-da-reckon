@@ -42,7 +42,7 @@ import {
 } from './selectionReads'
 import { teamKeyOf, teamLabelOf, type AgentPanelMemory } from '@/composables/memoryFile'
 import { useMemoryStore, type ConfigMemoryPort } from './memory'
-import type { ResourceUtilizationRule, TimeWeightMode } from '@/types/resource'
+import type { BanyueObservedReplay, JufufuObservedTigerRoarTiming, ResourceUtilizationRule, TimeWeightMode } from '@/types/resource'
 
 // ========== 类型定义 ==========
 
@@ -85,6 +85,8 @@ export interface CharacterConfig {
   observedMoveCounts?: Readonly<Record<string, number>>
   /** 实测招式落在失衡窗内的 rowCalls；外窗由总观测数减出，缺省保持时间覆盖估算。 */
   observedMoveInStunCounts?: Readonly<Record<string, number>>
+  banyueReplay?: BanyueObservedReplay
+  jufufuObservedTigerRoarTiming?: JufufuObservedTigerRoarTiming
   /** replay 提供的各技能类型实际总等级（含 C3/C5）；缺省保持 catalog Lv12 + 命座推导。 */
   skillLevelsByType?: Readonly<Record<string, number>>
 }

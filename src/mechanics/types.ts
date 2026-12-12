@@ -665,6 +665,12 @@ export interface TeamMechanic {
   slot: number
 }
 
+export interface OperationAxisSearch {
+  settingKey: string
+  autoValue: number
+  candidates: readonly number[]
+}
+
 /**
  * 角色机制模块。
  *
@@ -827,6 +833,8 @@ export interface AgentMechanicModule {
   poolSummary?(input: AgentPoolSummaryInput): PoolSummarySection | null
   /** 声明可在资源利用率页调整的机制参数 */
   settings?: MechanicSetting[]
+  /** 自动档按候选参数逐一计算并选取伤害最高的操作轴。 */
+  operationAxisSearch?: OperationAxisSearch
   /**
    * CC-445：本模块往队友 `energySource.crossAgent.bySource` 写入的展示键的显示名/说明
    * （键来源：`crossAgentSupply.displayKey` 或 `applyTeamConfig` 直写 `crossAgentFlatEnergyBySource`）。

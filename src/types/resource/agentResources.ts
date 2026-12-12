@@ -34,6 +34,32 @@ export interface CorrosionSource {
 
 // ============ 角色资源汇总 ============
 
+type BanyueObservedExCounts = Readonly<Record<'lunDao' | 'shiZiHouNu' | 'diDong' | 'shanYaoNu', number>>
+
+/** 从般岳实战资源账本与命中记录还原的收入、消耗和轴内外付费强特次数。 */
+export interface BanyueObservedReplay {
+  flashIncome: number
+  furyIncome: number
+  totalSpend: number
+  axisSpend: number
+  axisEx: BanyueObservedExCounts
+  outEx: BanyueObservedExCounts
+}
+
+interface ObservedHitContact {
+  startMs: number
+  endMs: number
+  hitSplit: number
+}
+
+/** 橘福福虎啸启动前的强特命中，以及首次虎啸连携命中。 */
+export interface JufufuObservedTigerRoarTiming {
+  precision: 'observedHitContacts'
+  tigerRoarActivationMs: number
+  preTigerRoarExSpecial: ObservedHitContact & { moveId: '1391007'; hitSeqs: readonly number[] }
+  firstTigerChainContact: ObservedHitContact & { moveId: '1391013'; hitSeq: number }
+}
+
 /** 般岳·艾洛温嗔火/怒相循环明细（用户确认口径）。唯一定义（CC-460 前 `banyue.ts` 还有一份同名同字段副本，doc 已漂移） */
 export interface BanyueRageCycle {
   /** 怒相次数 = floor(嗔火总量 / 120) */

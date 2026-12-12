@@ -75,6 +75,8 @@ export interface ExtraExPlanRow {
 }
 
 export interface CharacterOperationConfig {
+  /** 逐招式的合轴比例，键为 moveId。 */
+  comboAlignRatioByMoveId?: Readonly<Record<string, number>>
   /** 实测非平 A 招式总 rowCalls；同名多行按原比例分配总量。缺省 = 预测模拟。 */
   observedMoveCounts?: Readonly<Record<string, number>>
   /** 实测招式落在失衡窗内的 rowCalls；外窗由总观测数减出，缺省保持时间覆盖估算。 */

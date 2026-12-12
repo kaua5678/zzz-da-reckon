@@ -278,3 +278,8 @@ export const useManualBoardStore = defineStore('manualBoard', () => {
 })
 
 export type { BoardState }
+
+export type ManualBoardStore = ReturnType<typeof useManualBoardStore> & {
+  /** 送到工坊时写入实例，记录此次移交的来源点位。 */
+  workshopSourceId?: BoardPoint['id']
+}

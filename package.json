@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc -p tsconfig.app.json --noEmit",
     "typecheck:inc": "vue-tsc -b",
+    "check:staged": "node scripts/check-staged.mjs",
     "test": "vitest run",
     "test:scope": "node scripts/test-scope.mjs",
     "test:optin": "node scripts/test-ring.mjs optIn",
