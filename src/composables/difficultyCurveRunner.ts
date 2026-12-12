@@ -130,6 +130,20 @@ export function environmentOptions(req: CurveRunRequest): DifficultyCurveOptions
   }
 }
 
+/** Worker 与主线程回落共用逐队入参，含页面写入的影画/音擎覆盖。 */
+export function curveOptionsForPreset(req: CurveRunRequest, preset: TeamPreset): DifficultyCurveOptions {
+  return {
+    presets: [preset],
+    boss: req.boss,
+    phase: req.phase,
+    difficultyWeights: req.difficultyWeights,
+    environment: environmentOptions(req),
+    collectScenes: req.collectScenes,
+    collectNoAxis: req.collectNoAxis,
+    slotOverridesByPreset: req.slotOverridesByPreset,
+  }
+}
+
 /**
  * postMessage 边界的**结构化克隆兜底**：递归 `toRaw` 后再交结构化克隆。
  *
@@ -379,16 +393,9 @@ async function runOnMainThread(req: CurveRunRequest, hooks: CurveRunHooks): Prom
     hooks.onProgress?.(i, req.presets.length, p.name)
     // 队边界让出主线程（worker 化前页面上**唯一**的让出点，回落到这里时逐字保留）
     await new Promise(r => setTimeout(r, 0))
-    rows.push(...await withAnalysisScenario(scenario => computeDifficultyCurves(scenario, {
-      presets: [p],
-      boss: req.boss,
-      phase: req.phase,
-      difficultyWeights: req.difficultyWeights,
-      environment: environmentOptions(req),
-      collectScenes: req.collectScenes,
-      collectNoAxis: req.collectNoAxis,
-      ...(req.slotOverridesByPreset ? { slotOverridesByPreset: req.slotOverridesByPreset } : {}),
-    })))
+    rows.push(...await withAnalysisScenario(scenario =>
+      computeDifficultyCurves(scenario, curveOptionsForPreset(req, p)),
+    ))
   }
   return { rows, aborted: false, usedWorker: false }
 }

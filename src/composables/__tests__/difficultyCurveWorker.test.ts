@@ -21,12 +21,12 @@
  * ⚠️ 本文件**不**测 worker 线程本身（node 无 Worker）：那条路径的实测读数在
  * `scripts/perf-curve-longtask.mjs` 的改前/改后对比表里（任务书 §4 判据 3）。
  */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 import { setupHarness } from '@/test/harness'
 import { withAnalysisScenario } from '@/composables/analysisScenario'
 import { computeDifficultyCurves } from '@/composables/difficultyCurve'
-import { runDifficultyCurves, curveWorkerSupported, toCloneable, type CurveRunRequest } from '@/composables/difficultyCurveRunner'
+import { runDifficultyCurves, curveWorkerSupported, toCloneable, type CurveRunRequest, type CurveWorkerRequest } from '@/composables/difficultyCurveRunner'
 import { cloneConfigState } from '@/composables/analysisScenario'
 import { teamPresets } from '@/data/teamPresets'
 import type { BossPreset, BossPresetPhase } from '@/types/bossPreset'
@@ -70,6 +70,40 @@ const FAKE_PHASE: BossPresetPhase = {
 const TEAM = 'auto-1521-1481-1311'
 
 describe('难度曲线 worker 化', () => {
+  it('入口先接收 init，再装配机制，并把本队配置码传给求解器', async ({ onTestFinished }) => {
+    const { config } = await setupHarness(['', '', ''], { recommendedBuild: false })
+    const preset = teamPresets.find(p => p.id === TEAM)!
+    const request: CurveRunRequest = {
+      configState: cloneConfigState(config.$state) as unknown as Record<string, unknown>,
+      fusionRules: [], presets: [preset], boss: FAKE_BOSS, phase: FAKE_PHASE,
+      slotOverridesByPreset: { [preset.id]: [{ cinema: 1, wengine: 1 }, null, null] },
+    }
+    const worker = {
+      postMessage: vi.fn(),
+      onmessage: null as ((event: MessageEvent<CurveWorkerRequest>) => Promise<void>) | null,
+    }
+    vi.stubGlobal('self', worker)
+    const ensure = vi.spyOn(await import('@/mechanics/ensure'), 'ensureAllAgentMechanics')
+    const solve = vi.spyOn(await import('@/composables/difficultyCurve'), 'computeDifficultyCurves').mockReturnValue([])
+    onTestFinished(() => {
+      ensure.mockRestore()
+      solve.mockRestore()
+      vi.unstubAllGlobals()
+    })
+
+    await import('@/composables/difficultyCurveWorker')
+    expect(ensure).not.toHaveBeenCalled()
+    expect(worker.onmessage).toBeTypeOf('function')
+    await worker.onmessage!(new MessageEvent('message', { data: { type: 'init', request } }))
+    expect(ensure).toHaveBeenCalledOnce()
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'ready' })
+    await worker.onmessage!(new MessageEvent('message', { data: { type: 'preset', index: 0 } }))
+    expect(solve).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+      presets: [preset], slotOverridesByPreset: request.slotOverridesByPreset,
+    }))
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'presetDone', presetIndex: 0 })
+  })
+
   it('① 环境探针：node 无 Worker ⇒ 回落路径是本文件的被测面（生产走 worker，两侧判据在此对齐）', () => {
     expect(typeof Worker, 'node/vitest 下没有 Web Worker').toBe('undefined')
     expect(curveWorkerSupported()).toBe(false)
