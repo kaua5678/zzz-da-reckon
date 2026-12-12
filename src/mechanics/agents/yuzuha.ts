@@ -13,6 +13,7 @@ import { mechanicSettingReader } from '@/utils/mechanicSettingCfg'
 import { moduleExecRow, RECOVERY_OFF } from '@/mechanics/moduleExecRow'
 import { initialStat } from '@/mechanics/initialStat'
 import { cinemaLevelOf } from '@/data/cinemaLevel'
+import { YUZUHA_FIREWORK_EXTREME_MOVE_ID, YUZUHA_FIREWORK_MOVE_ID } from '@/data/transferredAnomalyMoves'
 
 const cfgSetting = mechanicSettingReader(() => settings)
 const YUZUHA_AGENT_ID = '1411'
@@ -29,8 +30,6 @@ export const YUZUHA_HARD_CANDY_MOVE_ID = '1411018'
 const HARD_CANDY_CD_SECONDS = 8
 const C2_HARD_CANDY_CD_CUT = 0.25
 /** 彩糖花火：甜蜜惊吓敌人每1秒一次（惊吓按满覆盖近似）；·极由硬糖射击/夹心硬糖射击重击触发（≈招架次数） */
-export const YUZUHA_FIREWORK_MOVE_ID = '1411020'
-export const YUZUHA_FIREWORK_EXTREME_MOVE_ID = '1411021'
 const FIREWORK_TICK_SECONDS = 1
 /** 终结技·队友回能：每次大招全队其他角色回复 7+1.5×终结技等级（满级12级=25）点能量；走 crossAgent.supportUltimateRegen 通道 */
 export const YUZUHA_ULT_TEAM_ENERGY = 25

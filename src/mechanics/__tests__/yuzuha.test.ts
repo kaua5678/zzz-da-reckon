@@ -2,9 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { useResourceCalc } from '@/composables/useResourceCalc'
 import { setupHarness } from '@/test/harness'
 import { calcCrossAgentEnergy } from '@/core/resource/crossAgentEnergy'
+import { YUZUHA_FIREWORK_EXTREME_MOVE_ID, YUZUHA_FIREWORK_MOVE_ID } from '@/data/transferredAnomalyMoves'
 import {
-  YUZUHA_FIREWORK_EXTREME_MOVE_ID,
-  YUZUHA_FIREWORK_MOVE_ID,
   YUZUHA_HARD_CANDY_MOVE_ID,
   YUZUHA_C1_ENTER_ENERGY,
   YUZUHA_C2_CHAIN_CD,

@@ -2,10 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { setupHarness, TRAINING_DUMMY_ENEMY } from '@/test/harness'
 import { useResourceCalc } from '@/composables/useResourceCalc'
 import { computePanelPhases } from '@/composables/resourceCalc/panelPhases'
+import { SECILIA_EX2_MOVE_ID, SECILIA_EX_MOVE_ID } from '@/data/seciliaExMoves'
 import {
   SECILIA_ADDITIONAL_STUN_VULN,
-  SECILIA_EX2_MOVE_ID,
-  SECILIA_EX_MOVE_ID,
   SECILIA_SELF_CRIT_DMG,
   SECILIA_TEAM_CRIT_DMG,
 } from '@/mechanics/agents/secilia'

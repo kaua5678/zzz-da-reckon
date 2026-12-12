@@ -1,0 +1,2 @@
+export const SECILIA_EX_MOVE_ID = '1671011'
+export const SECILIA_EX2_MOVE_ID = '1671012'

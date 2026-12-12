@@ -5,11 +5,10 @@ import { useCatalogStore } from '@/stores/catalog'
 import { useConfigStore } from '@/stores/config'
 import { setupHarness } from '@/test/harness'
 import type { AgentTeamPanelEffectInput, SourceCastWindow, SourceHitWindow } from '@/mechanics/types'
+import { SECILIA_EX2_MOVE_ID, SECILIA_EX_MOVE_ID } from '@/data/seciliaExMoves'
 import {
   SECILIA_ADDITIONAL_STUN_VULN,
   SECILIA_EX1_CRIT_WINDOW_SECONDS,
-  SECILIA_EX2_MOVE_ID,
-  SECILIA_EX_MOVE_ID,
   SECILIA_EX_STUN_WINDOW_SECONDS,
   SECILIA_SELF_CRIT_DMG,
   SECILIA_TEAM_CRIT_DMG,

@@ -23,6 +23,7 @@ import type { CharacterResourceResult } from '@/types/resource/agentResources'
 import type { SpecialResourceSection } from '@/types/resource'
 import { moduleExecRow, RECOVERY_OFF } from '@/mechanics/moduleExecRow'
 import { getRowValue } from '@/data/moveTableQueries'
+import { SECILIA_EX2_MOVE_ID, SECILIA_EX_MOVE_ID } from '@/data/seciliaExMoves'
 import { outOfCombatStat } from '@/mechanics/initialStat'
 import { panelOfSlot } from '@/core/sourcePanels'
 import { applyStat } from '@/core/buff'
@@ -33,8 +34,6 @@ import { effectiveCombatTime } from '@/core/effectiveTime'
 import { mechanicSettingReader } from '@/utils/mechanicSettingCfg'
 
 export const SECILIA_AGENT_ID = '1671'
-export const SECILIA_EX_MOVE_ID = '1671011'
-export const SECILIA_EX2_MOVE_ID = '1671012'
 export const SECILIA_FOLLOW_MOVE_ID = '1671014'
 export const SECILIA_COOP_MOVE_IDS = ['1671006', '1671007', '1671008', '1671009', '1671025'] as const
 export type SeciliaCoopMoveId = typeof SECILIA_COOP_MOVE_IDS[number]

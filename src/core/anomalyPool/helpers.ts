@@ -49,6 +49,7 @@ import { fmt } from '@/utils/format'
 import { getBaseElement, anomalyBuildUpAfterMasteryAndEfficiency } from '@/data/anomalyElement'
 import { enemyResistanceOf, panelElementStat } from '@/utils/elementStatKeys'
 import { expectedCritMultiplier } from '@/data/critMultiplier'
+import { TRANSFERRED_BUILD_UP_MOVE_IDS } from '@/data/transferredAnomalyMoves'
 import { LEVEL_MULT_60, defenseMultiplierDetail, resistanceMultiplierDetail } from '../damageMultipliers'
 import { enemyResReductionOf, selfResIgnoreOf } from '@/core/resistanceChannels'
 import { ANOMALY_DECIBEL_BONUS, DISORDER_DECIBEL_BONUS, TURBULENCE_DECIBEL_BONUS } from '@/data/anomalyDecibelBonuses'
@@ -743,10 +744,9 @@ export function calcDisorderSettlement(
  * 候选全被排除时回退原贡献，空贡献仍回退槽0；并列仍取首个达到最大值的槽位。
  * 这些边界仅保留既有稳定技术行为，不宣称真实游戏的并列/全柚叶归属已裁决。
  */
-const YUZUHA_TRANSFER_BUILD_UP_MOVE_IDS: ReadonlySet<string> = new Set(['1411020', '1411021'])
 export function getMainApplierSlot(contribs: AnomalyContribution[]): number {
   if (!contribs || contribs.length === 0) return 0
-  const eligible = contribs.filter(c => !YUZUHA_TRANSFER_BUILD_UP_MOVE_IDS.has(c.moveId))
+  const eligible = contribs.filter(c => !TRANSFERRED_BUILD_UP_MOVE_IDS.has(c.moveId))
   const candidates = eligible.length > 0 ? eligible : contribs
   const slotMap = new Map<number, number>()
   for (const c of candidates) {
